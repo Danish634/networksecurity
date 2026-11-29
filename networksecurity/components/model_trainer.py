@@ -27,7 +27,7 @@ import mlflow
 # from urllib.parse import urlparse
 
 import dagshub
-dagshub.init(repo_owner='Danish634', repo_name='networksecurity', mlflow=True)
+# dagshub.init(repo_owner='Danish634', repo_name='networksecurity', mlflow=True)
 
 # os.environ["MLFLOW_TRACKING_URI"]="https://dagshub.com/krishnaik06/networksecurity.mlflow"
 # os.environ["MLFLOW_TRACKING_USERNAME"]="krishnaik06"
