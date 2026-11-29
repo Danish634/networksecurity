@@ -1,6 +1,6 @@
 import sys
 import os
-
+import pymongo
 import certifi
 ca = certifi.where()
 
@@ -17,7 +17,7 @@ client = pymongo.MongoClient(
     serverSelectionTimeoutMS=10000
 )
 
-import pymongo
+
 from networksecurity.exception.exception import NetworkSecurityException
 from networksecurity.logging.logger import logging
 from networksecurity.pipeline.training_pipeline import TrainingPipeline
