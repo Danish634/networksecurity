@@ -7,7 +7,16 @@ ca = certifi.where()
 from dotenv import load_dotenv
 load_dotenv()
 mongo_db_url = os.getenv("MONGODB_URL_KEY")
-print(mongo_db_url)
+
+if not mongo_db_url:
+    raise ValueError("MONGODB_URL_KEY is not configured")
+
+client = pymongo.MongoClient(
+    mongo_db_url,
+    tlsCAFile=ca,
+    serverSelectionTimeoutMS=10000
+)
+
 import pymongo
 from networksecurity.exception.exception import NetworkSecurityException
 from networksecurity.logging.logger import logging
@@ -59,8 +68,11 @@ app.add_middleware(
 # )
 
 from fastapi.templating import Jinja2Templates
-templates = Jinja2Templates(directory="./templates")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
+templates = Jinja2Templates(
+    directory=os.path.join(BASE_DIR, "templates")
+)
 @app.get("/", tags=["authentication"])
 async def index():
     return RedirectResponse(url="/docs")
@@ -139,14 +151,16 @@ async def predict_route(
         print("STEP 2: Loading preprocessor")
 
         preprocessor = load_object(
-            "final_model/preprocessor.pkl"
+    os.path.join(BASE_DIR, "final_model", "preprocessor.pkl")
         )
+
+
 
         print("STEP 3: Loading model")
 
         final_model = load_object(
-            "final_model/model.pkl"
-        )
+    os.path.join(BASE_DIR, "final_model", "model.pkl")
+)
 
         print("STEP 4: Creating NetworkModel")
 

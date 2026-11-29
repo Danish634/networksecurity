@@ -26,9 +26,11 @@ from networksecurity.entity.artifact_entity import(
 
 
 
+
 class TrainingPipeline:
   def __init__(self):
     self.training_pipeline_config=TrainingPipelineConfig()
+    
 
 
   def start_data_ingestion(self):
@@ -83,7 +85,7 @@ class TrainingPipeline:
         except Exception as e:
             raise NetworkSecurityException(e, sys)
 
-    ## local artifact is going to s3 bucket    
+    # local artifact is going to s3 bucket    
   # def sync_artifact_dir_to_s3(self):
   #       try:
   #           aws_bucket_url = f"s3://{TRAINING_BUCKET_NAME}/artifact/{self.training_pipeline_config.timestamp}"
@@ -91,7 +93,7 @@ class TrainingPipeline:
   #       except Exception as e:
   #           raise NetworkSecurityException(e,sys)
         
-    ## local final model is going to s3 bucket 
+    # local final model is going to s3 bucket 
         
   # def sync_saved_model_dir_to_s3(self):
   #       try:
